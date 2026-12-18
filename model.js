@@ -1,0 +1,7 @@
+export const sports={football:'ฟุตบอล',volleyball:'วอลเลย์บอล',takraw:'ตะกร้อ',petanque:'เปตอง',athletics:'กรีฑา'};
+export const icons={football:'⚽',volleyball:'🏐',takraw:'◉',petanque:'●',athletics:'🏃'};
+export const statuses={missing:{label:'ยังไม่กรอก',short:'ยังไม่กรอก'},draft:{label:'ร่าง ยังไม่ส่ง',short:'ฉบับร่าง'},submitted:{label:'ส่งแล้ว รอตรวจ',short:'รอตรวจ'},approved:{label:'ผู้จัดยืนยันแล้ว',short:'ยืนยันแล้ว'},rejected:{label:'ส่งกลับแก้ไข',short:'แก้ไข'},ineligible:{label:'ไม่เข้าร่วม',short:'ไม่เข้าร่วม'}};
+export function totals(events){const t={all:0,missing:0,draft:0,submitted:0,approved:0,rejected:0,ineligible:0};for(const e of events){if(!(e.status in t))throw Error('สถานะข้อมูลไม่ถูกต้อง');t[e.status]++;if(e.status!=='ineligible')t.all++;}t.unsent=t.missing+t.draft+t.rejected;return t;}
+export function eventLabel(e){const level={kg:'อนุบาล',lower:'ป.1–3',upper:e.sport==='football'?'ป.4–6':'ประถม',middle:'ม.1–3'}[e.level]||e.level;return level+' '+(e.type==='boys'?'ชาย':'หญิง')+(e.disciplineLabel?' / '+e.disciplineLabel:'');}
+export function matchesFilter(e,state,sport){return (sport==='all'||e.sport===sport)&&(state==='all'?e.status!=='ineligible':state==='unsent'?['missing','draft','rejected'].includes(e.status):e.status===state);}
+export const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
